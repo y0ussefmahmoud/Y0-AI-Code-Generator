@@ -1,0 +1,5 @@
+# هذا المجلد سيحتوي على Context Providers مثل:
+# - ProjectContext.jsx (لإدارة المشاريع)
+# - ThemeContext.jsx (لإدارة الثيم)
+# - AIContext.jsx (لإدارة إعدادات AI)
+

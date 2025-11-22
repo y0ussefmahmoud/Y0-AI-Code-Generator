@@ -1,0 +1,132 @@
+/**
+ * ملف الأنماط العامة للتطبيق
+ * 
+ * يحتوي على:
+ * - Tailwind CSS directives (base, components, utilities)
+ * - أنماط أساسية مخصصة
+ * - تخصيصات للعربية (RTL)
+ */
+
+/* Tailwind CSS Directives */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* إعادة تعيين الأنماط الافتراضية (Base Styles) */
+@layer base {
+  /* تكوين الخط الأساسي */
+  * {
+    @apply box-border;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply m-0 p-0 font-sans text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-900;
+    direction: rtl; /* دعم اللغة العربية (RTL) */
+    font-family: 'Cairo', 'Tajawal', sans-serif;
+  }
+
+  /* تحسين الخطوط العربية */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold;
+    font-family: 'Cairo', 'Tajawal', sans-serif;
+  }
+
+  /* إزالة الأنماط الافتراضية للروابط */
+  a {
+    @apply no-underline;
+  }
+
+  /* إزالة الأنماط الافتراضية للقوائم */
+  ul, ol {
+    @apply list-none p-0 m-0;
+  }
+}
+
+/* المكونات المخصصة (Custom Components) */
+@layer components {
+  /* أنماط الأزرار */
+  .btn {
+    @apply px-4 py-2 rounded-lg font-medium transition-all duration-200;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-white hover:bg-primary-dark active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply bg-secondary text-white hover:bg-secondary-dark active:scale-95;
+  }
+
+  .btn-outline {
+    @apply border-2 border-primary text-primary hover:bg-primary hover:text-white;
+  }
+
+  /* أنماط الكروت */
+  .card {
+    @apply bg-white dark:bg-gray-800 rounded-xl shadow-soft p-6 transition-shadow duration-200;
+  }
+
+  .card:hover {
+    @apply shadow-medium;
+  }
+
+  /* أنماط الحقول (Inputs) */
+  .input {
+    @apply w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg 
+           bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100
+           focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent
+           transition-all duration-200;
+  }
+
+  .textarea {
+    @apply input resize-none;
+    min-height: 120px;
+  }
+}
+
+/* Utilities المخصصة (Custom Utilities) */
+@layer utilities {
+  /* Utilities للتجاوب */
+  .container-custom {
+    @apply container mx-auto px-4;
+  }
+
+  /* Utilities للحركات */
+  .fade-in {
+    animation: fadeIn 0.3s ease-in-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Utilities للظلال الناعمة */
+  .shadow-soft {
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+  }
+
+  .shadow-medium {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  }
+}
+
+/**
+ * أمثلة على الاستخدام:
+ * 
+ * - استخدام Button: <button className="btn btn-primary">نص</button>
+ * - استخدام Card: <div className="card">محتوى</div>
+ * - استخدام Input: <input type="text" className="input" />
+ * - استخدام fade-in: <div className="fade-in">محتوى</div>
+ */
+

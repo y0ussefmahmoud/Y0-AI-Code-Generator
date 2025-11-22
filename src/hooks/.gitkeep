@@ -1,0 +1,5 @@
+# هذا المجلد سيحتوي على Custom Hooks مثل:
+# - useLocalStorage.js (لإدارة LocalStorage)
+# - useAI.js (لإدارة استدعاءات AI)
+# - useCodeEditor.js (لإدارة محرر الأكواد)
+
